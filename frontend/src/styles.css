@@ -834,3 +834,10 @@ html[data-theme='dark'] .activity-icon { color: #a894ff; }
   .trust-strip { gap: 0.6rem 1.4rem; font-size: 0.84rem; }
   .auth-card { padding: 1.7rem; }
 }
+
+/* sidebar user row: avatar must stay a perfect circle (flex:1 rule hit it too) */
+.side-user > .avatar { flex: none; }
+.side-user > span:not(.avatar) { flex: 1; min-width: 0; }
+.dropdown-user { width: min(270px, 86vw); }
+.dropdown-user p { min-width: 0; }
+.dropdown-user p strong, .dropdown-user p small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
