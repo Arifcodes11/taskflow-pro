@@ -1,9 +1,9 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=180&color=0:0B0620,55:4C1D95,100:0EA5B7&text=TASKFLOW%20PRO&fontSize=58&fontColor=FFFFFF&fontAlignY=38&desc=Work%2C%20beautifully%20in%20flow.&descAlignY=58&descSize=20&animation=fadeIn" width="100%" alt="TaskFlow Pro header wave"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=180&color=0:1B1512,55:C2410C,100:FFB03A&text=TASKFLOW%20PRO&fontSize=58&fontColor=FFFFFF&fontAlignY=38&desc=Work%2C%20beautifully%20in%20flow.&descAlignY=58&descSize=20&animation=fadeIn" width="100%" alt="TaskFlow Pro header wave"/>
 
-<a href="https://taskflow-pro-blush.vercel.app">
-  <img src="https://readme-typing-svg.demolab.com?font=Sora&weight=700&size=26&duration=2600&pause=900&color=8B5CF6&center=true&vCenter=true&width=780&lines=Plan+it.+Assign+it.+Ship+it.;Every+company+in+its+own+workspace;Live+board.+Live+updates.+Zero+leaks.;Java+21+%2B+Java+8+%2B+Java+11" alt="Plan it. Assign it. Ship it."/>
+<a href="https://gettaskflowpro.vercel.app">
+  <img src="https://readme-typing-svg.demolab.com?font=Sora&weight=700&size=26&duration=2600&pause=900&color=FF6B3D&center=true&vCenter=true&width=780&lines=Plan+it.+Assign+it.+Ship+it.;Every+company+in+its+own+workspace;Live+board.+Live+updates.+Zero+leaks.;Java+21+%2B+Java+8+%2B+Java+11" alt="Plan it. Assign it. Ship it."/>
 </a>
 
 <p>
@@ -13,23 +13,23 @@
 </p>
 
 <p>
-  <a href="https://taskflow-pro-blush.vercel.app"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Live_Demo-taskflow--pro--blush.vercel.app-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo"/></a>
-  <a href="https://taskflow-pro-api-hr1a.onrender.com/swagger-ui.html"><img src="https://img.shields.io/badge/%F0%9F%93%96_API_Docs-Swagger-0B0620?style=for-the-badge&logo=swagger&logoColor=8B5CF6" alt="API docs"/></a>
+  <a href="https://gettaskflowpro.vercel.app"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Live_Demo-gettaskflowpro.vercel.app-FF5C39?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo"/></a>
+  <a href="https://taskflow-pro-api-hr1a.onrender.com/swagger-ui.html"><img src="https://img.shields.io/badge/%F0%9F%93%96_API_Docs-Swagger-211712?style=for-the-badge&logo=swagger&logoColor=FF8A3D" alt="API docs"/></a>
   <a href="https://taskflow-pro-api-hr1a.onrender.com/api/health"><img src="https://img.shields.io/badge/%E2%9A%99%EF%B8%8F_API_Health-Render-2FD16B?style=for-the-badge&logo=render&logoColor=white" alt="API health"/></a>
-  <a href="https://github.com/Arifcodes11/taskflow-pro/stargazers"><img src="https://img.shields.io/github/stars/Arifcodes11/taskflow-pro?style=for-the-badge&logo=github&color=8B5CF6&labelColor=0B0620" alt="GitHub stars"/></a>
+  <a href="https://github.com/Arifcodes11/taskflow-pro/stargazers"><img src="https://img.shields.io/github/stars/Arifcodes11/taskflow-pro?style=for-the-badge&logo=github&color=FF8A3D&labelColor=211712" alt="GitHub stars"/></a>
 </p>
 
 <p>
   <img src="https://img.shields.io/badge/Java-8_%7C_11_%7C_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 8, 11 and 21"/>
   <img src="https://img.shields.io/badge/Spring_Boot-3.3-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot 3.3"/>
-  <img src="https://img.shields.io/badge/Virtual_Threads-Java_21-4C1D95?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21 virtual threads"/>
+  <img src="https://img.shields.io/badge/Virtual_Threads-Java_21-C2410C?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21 virtual threads"/>
   <img src="https://img.shields.io/badge/React_19-TypeScript-61DAFB?style=flat-square&logo=react&logoColor=111111" alt="React 19 and TypeScript"/>
   <img src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL on Neon"/>
   <img src="https://img.shields.io/badge/Redis-Upstash_Cache-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis cache on Upstash"/>
-  <img src="https://img.shields.io/badge/WebSocket-Live_Updates-0EA5B7?style=flat-square&logo=socketdotio&logoColor=white" alt="WebSocket live updates"/>
+  <img src="https://img.shields.io/badge/WebSocket-Live_Updates-FF8A3D?style=flat-square&logo=socketdotio&logoColor=white" alt="WebSocket live updates"/>
   <img src="https://img.shields.io/badge/JWT-Refresh_Rotation-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT refresh rotation"/>
   <img src="https://img.shields.io/badge/Tests-14_Passing-2FD16B?style=flat-square&logo=junit5&logoColor=white" alt="14 tests passing"/>
-  <img src="https://img.shields.io/badge/Hosting-%240_Free_Tier-0B0620?style=flat-square&logo=render&logoColor=8B5CF6" alt="Zero-cost free-tier hosting"/>
+  <img src="https://img.shields.io/badge/Hosting-%240_Free_Tier-211712?style=flat-square&logo=render&logoColor=FFB03A" alt="Zero-cost free-tier hosting"/>
 </p>
 
 <p>
