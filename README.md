@@ -12,6 +12,8 @@
   <br/><i>One company's data never leaks to another. Proven by tests, not promises.</i>
 </p>
 
+<p><b>Live demo:</b> <a href="https://gettaskflowpro.vercel.app">gettaskflowpro.vercel.app</a></p>
+
 <p>
   <a href="https://gettaskflowpro.vercel.app"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Live_Demo-gettaskflowpro.vercel.app-FF5C39?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo"/></a>
   <a href="https://taskflow-pro-api-hr1a.onrender.com/swagger-ui.html"><img src="https://img.shields.io/badge/%F0%9F%93%96_API_Docs-Swagger-211712?style=for-the-badge&logo=swagger&logoColor=FF8A3D" alt="API docs"/></a>
@@ -185,6 +187,20 @@ WS     /ws?token=<jwt>&workspaceId=<id>                      GET /api/health
 
 Full interactive docs: [Swagger UI](https://taskflow-pro-api-hr1a.onrender.com/swagger-ui.html).
 
+## 🧰 Tech stack
+
+| Layer | Tech |
+|---|---|
+| ☕ Backend | Java **21** app (virtual threads) + Java **8** rules module + Java **11** notify module, Spring Boot 3.3, Spring Security, Spring Data JPA |
+| 🔐 Auth & access | JWT access tokens with refresh-token rotation, Admin / Manager / Member RBAC |
+| ⚡ Real-time | Spring WebSocket live board updates, workspace-scoped |
+| 🐘 Database | PostgreSQL (Neon) · H2 for local dev and tests |
+| 🗄️ Cache | Redis (Upstash) with in-memory fallback |
+| ✉️ Notifications | Email outbox with scheduled worker and retry backoff |
+| 🎨 Frontend | React 19, TypeScript, Vite |
+| ☁️ Hosting | Vercel (frontend) · Render Docker (backend) — free tier, no card |
+| 🧪 Tests | JUnit 5, Spring Security Test |
+
 ## ☁️ Deployment (all free tier, no card)
 
 | Piece | Service | Notes |
@@ -214,3 +230,7 @@ Built by **[Mohammed Arif](https://github.com/Arifcodes11)** · Java Backend Dev
 <img src="https://capsule-render.vercel.app/api?type=waving&height=90&color=0:0EA5B7,55:4C1D95,100:0B0620&section=footer" width="100%" alt="footer wave"/>
 
 </div>
+
+---
+
+© 2026 Mohammed Arif. All rights reserved.
