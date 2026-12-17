@@ -6,6 +6,11 @@ import org.springframework.web.bind.annotation.*; import org.springframework.web
 import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler{
+ private static final org.slf4j.Logger log=org.slf4j.LoggerFactory.getLogger(GlobalExceptionHandler.class);
+ @ExceptionHandler(Exception.class)
+ ResponseEntity<Map<String,Object>> unhandled(Exception e){
+   log.error("Unhandled exception",e);
+   return body(HttpStatus.INTERNAL_SERVER_ERROR,"Something went wrong on the server. Please try again."); }
  @ExceptionHandler(ApiException.class)
  ResponseEntity<Map<String,Object>> api(ApiException e){ return body(e.status(),e.getMessage()); }
  @ExceptionHandler(MethodArgumentNotValidException.class)

@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=180&color=0:0B0620,55:4C1D95,100:0EA5B7&text=TASKFLOW%20PRO&fontSize=58&fontColor=FFFFFF&fontAlignY=38&desc=Work%2C%20beautifully%20in%20flow.&descAlignY=58&descSize=20&animation=fadeIn" width="100%" alt="TaskFlow Pro header wave"/>
 
-<a href="https://taskflow-pro-seven.vercel.app">
+<a href="https://taskflow-pro-blush.vercel.app">
   <img src="https://readme-typing-svg.demolab.com?font=Sora&weight=700&size=26&duration=2600&pause=900&color=8B5CF6&center=true&vCenter=true&width=780&lines=Plan+it.+Assign+it.+Ship+it.;Every+company+in+its+own+workspace;Live+board.+Live+updates.+Zero+leaks.;Java+21+%2B+Java+8+%2B+Java+11" alt="Plan it. Assign it. Ship it."/>
 </a>
 
@@ -13,9 +13,9 @@
 </p>
 
 <p>
-  <a href="https://taskflow-pro-seven.vercel.app"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Live_Demo-taskflow--pro--seven.vercel.app-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo"/></a>
-  <a href="https://taskflow-pro-api.onrender.com/swagger-ui.html"><img src="https://img.shields.io/badge/%F0%9F%93%96_API_Docs-Swagger-0B0620?style=for-the-badge&logo=swagger&logoColor=8B5CF6" alt="API docs"/></a>
-  <a href="https://taskflow-pro-api.onrender.com/api/health"><img src="https://img.shields.io/badge/%E2%9A%99%EF%B8%8F_API_Health-Render-2FD16B?style=for-the-badge&logo=render&logoColor=white" alt="API health"/></a>
+  <a href="https://taskflow-pro-blush.vercel.app"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Live_Demo-taskflow--pro--blush.vercel.app-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo"/></a>
+  <a href="https://taskflow-pro-api-hr1a.onrender.com/swagger-ui.html"><img src="https://img.shields.io/badge/%F0%9F%93%96_API_Docs-Swagger-0B0620?style=for-the-badge&logo=swagger&logoColor=8B5CF6" alt="API docs"/></a>
+  <a href="https://taskflow-pro-api-hr1a.onrender.com/api/health"><img src="https://img.shields.io/badge/%E2%9A%99%EF%B8%8F_API_Health-Render-2FD16B?style=for-the-badge&logo=render&logoColor=white" alt="API health"/></a>
   <a href="https://github.com/Arifcodes11/taskflow-pro/stargazers"><img src="https://img.shields.io/github/stars/Arifcodes11/taskflow-pro?style=for-the-badge&logo=github&color=8B5CF6&labelColor=0B0620" alt="GitHub stars"/></a>
 </p>
 
@@ -183,7 +183,7 @@ GET    /api/notifications                                    PATCH /api/notifica
 WS     /ws?token=<jwt>&workspaceId=<id>                      GET /api/health
 ```
 
-Full interactive docs: [Swagger UI](https://taskflow-pro-api.onrender.com/swagger-ui.html).
+Full interactive docs: [Swagger UI](https://taskflow-pro-api-hr1a.onrender.com/swagger-ui.html).
 
 ## ☁️ Deployment (all free tier, no card)
 
