@@ -49,16 +49,25 @@ public class CacheConfig implements CachingConfigurer{
   return new LettuceConnectionFactory(standalone,client.build());
  }
 
+ private static String rootCause(Throwable e){
+  StringBuilder sb=new StringBuilder();
+  for(Throwable t=e;t!=null;t=t.getCause()){
+   if(sb.length()>0) sb.append(" <- ");
+   sb.append(t.getClass().getSimpleName()).append(": ").append(t.getMessage());
+   if(t.getCause()==t) break;
+  }
+  return sb.toString();
+ }
  @Override public CacheErrorHandler errorHandler(){
   return new CacheErrorHandler(){
    @Override public void handleCacheGetError(RuntimeException e,Cache cache,Object key){
-     log.warn("Cache GET failed [{} key={}]: {}",cache.getName(),key,e.toString()); }
+     log.warn("Cache GET failed [{} key={}]: {}",cache.getName(),key,rootCause(e)); }
    @Override public void handleCachePutError(RuntimeException e,Cache cache,Object key,Object value){
-     log.warn("Cache PUT failed [{} key={}]: {}",cache.getName(),key,e.toString()); }
+     log.warn("Cache PUT failed [{} key={}]: {}",cache.getName(),key,rootCause(e)); }
    @Override public void handleCacheEvictError(RuntimeException e,Cache cache,Object key){
-     log.warn("Cache EVICT failed [{} key={}]: {}",cache.getName(),key,e.toString()); }
+     log.warn("Cache EVICT failed [{} key={}]: {}",cache.getName(),key,rootCause(e)); }
    @Override public void handleCacheClearError(RuntimeException e,Cache cache){
-     log.warn("Cache CLEAR failed [{}]: {}",cache.getName(),e.toString()); }
+     log.warn("Cache CLEAR failed [{}]: {}",cache.getName(),rootCause(e)); }
   };
  }
 }
