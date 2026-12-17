@@ -58,8 +58,14 @@ function Icon({ name, size = 18 }: { name: string; size?: number }) {
 function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="logo">
-      <span className="logo-mark" aria-hidden="true"><i /><i /><i /></span>
-      {!compact && <span className="logo-text">TaskFlow<em>Pro</em></span>}
+      <span className="logo-mark" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4.5 15.8c2.6 2.9 4.4 4.6 6 6.1 2.7-4.7 5.6-9.4 9.2-14.2"
+            stroke="#fff" strokeWidth="3.1" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="20.6" cy="5.2" r="1.9" fill="#fff" opacity="0.92" />
+        </svg>
+      </span>
+      {!compact && <span className="logo-text">TaskFlow<em>PRO</em></span>}
     </span>
   );
 }
@@ -147,9 +153,9 @@ function Landing({ onStart, onDemo, onLogin, theme, toggleTheme }: {
 }) {
   const mini: { col: string; color: string; cards: [string, string, string][] }[] = [
     { col: 'To do', color: '#8b93b8', cards: [['Push notifications', 'MOB', '#38bdf8'], ['Referral invite flow', 'GRO', '#ffb020']] },
-    { col: 'In progress', color: '#7c5cff', cards: [['Login freeze on slow networks', 'MOB', '#ff5470'], ['Dark mode for the app', 'MOB', '#f472b6']] },
+    { col: 'In progress', color: '#ff5c39', cards: [['Login freeze on slow networks', 'MOB', '#ff5470'], ['Dark mode for the app', 'MOB', '#f472b6']] },
     { col: 'In review', color: '#ffb020', cards: [['One-tap UPI checkout', 'PAY', '#ff5470']] },
-    { col: 'Done', color: '#00c48c', cards: [['Refund status page', 'PAY', '#00d4c5'], ['Invoice PDF download', 'PAY', '#38bdf8']] },
+    { col: 'Done', color: '#00c48c', cards: [['Refund status page', 'PAY', '#34d399'], ['Invoice PDF download', 'PAY', '#38bdf8']] },
   ];
   const features: [string, string, string][] = [
     ['shield', 'Private by design', 'Every company gets its own workspace. One team’s data never leaks into another’s — enforced on every single request.'],
@@ -264,9 +270,9 @@ function Landing({ onStart, onDemo, onLogin, theme, toggleTheme }: {
         <h2>Clear roles, <span className="grad-text">zero confusion</span></h2>
         <div className="roles-grid">
           {([
-            ['ADMIN', '#7c5cff', 'Runs the workspace', ['Invite and remove members', 'Change anyone’s role', 'Everything Managers can do']],
-            ['MANAGER', '#00b8a9', 'Runs the projects', ['Create and edit projects', 'Invite members', 'Delete issues']],
-            ['MEMBER', '#38bdf8', 'Gets work done', ['Create and edit issues', 'Comment and attach files', 'Move cards on the board']],
+            ['ADMIN', '#e04a1f', 'Runs the workspace', ['Invite and remove members', 'Change anyone’s role', 'Everything Managers can do']],
+            ['MANAGER', '#0e9f6e', 'Runs the projects', ['Create and edit projects', 'Invite members', 'Delete issues']],
+            ['MEMBER', '#0284c7', 'Gets work done', ['Create and edit issues', 'Comment and attach files', 'Move cards on the board']],
           ] as [Role, string, string, string[]][]).map(([role, color, tag, items]) => (
             <article className="role-card glass" key={role}>
               <span className="pill" style={{ color, borderColor: `${color}55`, background: `${color}18` }}>{role}</span>
@@ -622,7 +628,7 @@ function IssueForm({ projects, members, labels, initialStatus, onClose, onSubmit
   );
 }
 
-const PROJECT_COLORS = ['#7c5cff', '#00b8a9', '#ff7a59', '#38bdf8', '#f472b6', '#ffb020', '#34d399', '#818cf8'];
+const PROJECT_COLORS = ['#e04a1f', '#0e9f6e', '#ff8a3d', '#0284c7', '#db2777', '#d97706', '#65a30d', '#57534e'];
 
 function ProjectForm({ initial, onClose, onSubmit }: {
   initial?: Project | null; onClose: () => void; onSubmit: (body: Partial<Project>) => Promise<void>;
@@ -1281,8 +1287,8 @@ export default function App() {
       </div>
       <div className="stat-grid">
         {[
-          ['folder', 'Projects', dashboard?.totalProjects ?? 0, '#7c5cff', () => setView('projects')],
-          ['list', 'Open issues', dashboard?.openIssues ?? 0, '#00b8a9', () => setView('issues')],
+          ['folder', 'Projects', dashboard?.totalProjects ?? 0, '#e04a1f', () => setView('projects')],
+          ['list', 'Open issues', dashboard?.openIssues ?? 0, '#ff8a3d', () => setView('issues')],
           ['check', 'Done', dashboard?.doneIssues ?? 0, '#00c48c', () => setView('board')],
           ['clock', 'Overdue', dashboard?.overdueIssues ?? 0, '#ff5470', () => setView('issues')],
         ].map(([icon, label, value, color, go]) => (
@@ -1685,7 +1691,7 @@ export default function App() {
                 <h4>Notifications</h4>
                 {notifications.length ? notifications.map((n) => (
                   <button key={n.id} className={`notif ${n.read ? '' : 'unread'}`} onClick={() => void markRead(n)}>
-                    <i className="dot" style={{ background: n.read ? 'transparent' : '#00d4c5' }} />
+                    <i className="dot" style={{ background: n.read ? 'transparent' : '#ff5c39' }} />
                     <span><strong>{n.title}</strong>{n.body && <small>{n.body}</small>}
                       <small className="muted">{timeAgo(n.createdAt)}</small></span>
                   </button>
