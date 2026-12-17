@@ -177,18 +177,24 @@ function Landing({ onStart, onDemo, onLogin, theme, toggleTheme }: {
       </header>
 
       <section className="hero">
-        <span className="hero-badge"><i className="live-dot" /> Multi-tenant · Live updates · Audit trail</span>
-        <h1>Work, beautifully<br /><span className="grad-text">in flow.</span></h1>
+        <span className="hero-badge"><i className="live-dot" /> Multi-tenant project management</span>
+        <h1>Plan the work.<br />Ship it <span className="grad-text">in flow.</span></h1>
         <p className="hero-sub">
-          TaskFlow Pro is a mini Jira / Linear for modern teams. Create a workspace, invite your
-          people, and manage projects and issues on a board that updates live — with roles,
+          TaskFlow Pro gives every company its own private workspace to plan projects,
+          assign work and track issues on a board that updates live — with clear roles,
           comments, attachments and a complete history of every change.
         </p>
         <div className="hero-ctas">
           <button className="btn btn-primary btn-lg" onClick={onStart}>Start free <Icon name="arrow" size={17} /></button>
           <button className="btn btn-glass btn-lg" onClick={onDemo}><Icon name="eye" size={17} /> Explore live demo</button>
         </div>
-        <p className="hero-note">No card needed · Demo works instantly in your browser</p>
+        <p className="hero-note">Free to start · No card needed · Live demo runs instantly in your browser</p>
+        <div className="trust-strip" aria-label="Platform guarantees">
+          <span><Icon name="shield" size={15} /> Tenant-isolated workspaces</span>
+          <span><Icon name="lock" size={15} /> Refresh-token rotation</span>
+          <span><Icon name="pulse" size={15} /> Complete audit trail</span>
+          <span><Icon name="zap" size={15} /> Real-time board updates</span>
+        </div>
 
         <div className="hero-board glass" aria-hidden="true">
           <div className="hero-board-head">
@@ -196,6 +202,11 @@ function Landing({ onStart, onDemo, onLogin, theme, toggleTheme }: {
             <strong>Acme Product</strong>
             <span className="hb-live"><i className="live-dot" /> Live</span>
             <span className="hb-avatars"><Avatar name="Arif Demo" size={24} /><Avatar name="Priya Nair" size={24} /><Avatar name="Sana Khan" size={24} /></span>
+          </div>
+          <div className="hb-toolbar">
+            <span className="hb-tab on">Board</span><span className="hb-tab">Issues</span><span className="hb-tab">Activity</span>
+            <span className="hb-search"><Icon name="search" size={13} /> Search issues</span>
+            <span className="hb-new"><Icon name="plus" size={13} /> New issue</span>
           </div>
           <div className="hero-cols">
             {mini.map((c, ci) => (
@@ -216,11 +227,13 @@ function Landing({ onStart, onDemo, onLogin, theme, toggleTheme }: {
               </div>
             ))}
           </div>
+          <div className="hero-chip hero-chip-left"><strong>12</strong><span>issues tracked<br />3 completed</span></div>
           <div className="hero-toast"><Icon name="zap" size={15} /> Sana moved “One-tap UPI checkout” to In review</div>
         </div>
       </section>
 
       <section className="land-section" id="features">
+        <p className="eyebrow">Platform</p>
         <h2>Everything a team needs.<br /><span className="grad-text">Nothing it doesn’t.</span></h2>
         <div className="feature-grid">
           {features.map(([icon, title, sub]) => (
@@ -233,6 +246,7 @@ function Landing({ onStart, onDemo, onLogin, theme, toggleTheme }: {
       </section>
 
       <section className="land-section" id="how">
+        <p className="eyebrow">Getting started</p>
         <h2>Up and running in <span className="grad-text">three steps</span></h2>
         <div className="steps">
           {[
@@ -246,6 +260,7 @@ function Landing({ onStart, onDemo, onLogin, theme, toggleTheme }: {
       </section>
 
       <section className="land-section" id="roles">
+        <p className="eyebrow">Access control</p>
         <h2>Clear roles, <span className="grad-text">zero confusion</span></h2>
         <div className="roles-grid">
           {([
@@ -269,7 +284,7 @@ function Landing({ onStart, onDemo, onLogin, theme, toggleTheme }: {
 
       <footer className="land-footer">
         <Logo />
-        <p>TaskFlow Pro — Java 17+ · Spring Boot · PostgreSQL · Redis · WebSockets · React</p>
+        <p>TaskFlow Pro — Java 21 · Spring Boot · PostgreSQL · Redis · WebSockets · React</p>
         <p className="muted">Built by Mohammed Arif · Bengaluru</p>
       </footer>
     </div>
@@ -320,6 +335,7 @@ function Auth({ mode, setMode, onBack, onDemo, onLogin, onRegister, busy, error 
         )}
         <div className="auth-divider"><span>or</span></div>
         <button className="btn btn-glass btn-block" onClick={onDemo}><Icon name="eye" size={16} /> Explore live demo — no sign-up</button>
+        <p className="auth-trust"><Icon name="shield" size={14} /> Tenant-isolated workspaces · Full audit trail · Live updates</p>
         <p className="auth-switch">
           {mode === 'login' ? 'New to TaskFlow Pro?' : 'Already have an account?'}{' '}
           <button onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}>
