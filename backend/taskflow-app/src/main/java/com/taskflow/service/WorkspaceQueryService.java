@@ -15,12 +15,12 @@ public class WorkspaceQueryService{
  private final AuditLogRepository audit; private final Mapper mapper;
  public WorkspaceQueryService(ProjectRepository p,IssueRepository i,AuditLogRepository a,Mapper m){
    projects=p;issues=i;audit=a;mapper=m; }
- @Cacheable(value="projects",key="#workspaceId")
+ @Cacheable(value="taskflow:projects",key="#workspaceId")
  @Transactional(readOnly=true)
  public List<ProjectDto> projects(Long workspaceId){
    return projects.findByWorkspaceIdOrderByCreatedAtAsc(workspaceId).stream().map(mapper::project).toList();
  }
- @Cacheable(value="dashboard",key="#workspaceId")
+ @Cacheable(value="taskflow:dashboard",key="#workspaceId")
  @Transactional(readOnly=true)
  public DashboardDto dashboard(Long workspaceId){
    Map<String,Long> byStatus=new LinkedHashMap<>(); Map<String,Long> byPriority=new LinkedHashMap<>();

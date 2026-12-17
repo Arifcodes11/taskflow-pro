@@ -20,7 +20,7 @@ public class ProjectController{
    tenant.requireMembership(wid); return query.projects(wid); }
 
  @PostMapping
- @Caching(evict={@CacheEvict(value="projects",key="#wid"),@CacheEvict(value="dashboard",key="#wid")})
+ @Caching(evict={@CacheEvict(value="taskflow:projects",key="#wid"),@CacheEvict(value="taskflow:dashboard",key="#wid")})
  public ProjectDto create(@PathVariable Long wid,@Valid @RequestBody ProjectRequest r){
    Membership mine=tenant.requireMembership(wid);
    if(!Permissions.canManageProjects(mine.getRole())) throw ApiException.forbidden("Only admins and managers can create projects");
@@ -34,7 +34,7 @@ public class ProjectController{
  }
 
  @PatchMapping("/{pid}")
- @Caching(evict={@CacheEvict(value="projects",key="#wid"),@CacheEvict(value="dashboard",key="#wid")})
+ @Caching(evict={@CacheEvict(value="taskflow:projects",key="#wid"),@CacheEvict(value="taskflow:dashboard",key="#wid")})
  public ProjectDto patch(@PathVariable Long wid,@PathVariable Long pid,@RequestBody ProjectPatchRequest r){
    Membership mine=tenant.requireMembership(wid);
    if(!Permissions.canManageProjects(mine.getRole())) throw ApiException.forbidden("Only admins and managers can edit projects");
@@ -47,7 +47,7 @@ public class ProjectController{
  }
 
  @DeleteMapping("/{pid}")
- @Caching(evict={@CacheEvict(value="projects",key="#wid"),@CacheEvict(value="dashboard",key="#wid")})
+ @Caching(evict={@CacheEvict(value="taskflow:projects",key="#wid"),@CacheEvict(value="taskflow:dashboard",key="#wid")})
  public Map<String,Boolean> delete(@PathVariable Long wid,@PathVariable Long pid){
    Membership mine=tenant.requireMembership(wid);
    if(!Permissions.canManageProjects(mine.getRole())) throw ApiException.forbidden("Only admins and managers can delete projects");

@@ -192,7 +192,7 @@ Full interactive docs: [Swagger UI](https://taskflow-pro-api.onrender.com/swagge
 | Frontend | **Vercel** Hobby | SPA rewrite, `VITE_API_URL` points at Render |
 | Backend | **Render** Free (Singapore) | Docker, Temurin 21, tuned for 512 MB |
 | Database | **Neon** Free Postgres | `DB_URL` trio in Render env |
-| Cache | **Upstash** Free Redis | `CACHE_TYPE=redis` + `REDIS_URL` |
+| Cache | **Upstash** Free Redis | `CACHE_TYPE=redis` + `REDIS_URL`; keys namespaced `taskflow:*` |
 
 ## 🗺️ Roadmap
 

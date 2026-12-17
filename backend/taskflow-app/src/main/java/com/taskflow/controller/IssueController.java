@@ -57,7 +57,7 @@ public class IssueController{
  }
 
  @PostMapping
- @Caching(evict={@CacheEvict(value="dashboard",key="#wid"),@CacheEvict(value="projects",key="#wid")})
+ @Caching(evict={@CacheEvict(value="taskflow:dashboard",key="#wid"),@CacheEvict(value="taskflow:projects",key="#wid")})
  public IssueDto create(@PathVariable Long wid,@Valid @RequestBody IssueCreateRequest r){
    Membership mine=tenant.requireMembership(wid);
    if(!Permissions.canCreateIssue(mine.getRole())) throw ApiException.forbidden("You cannot create issues");
@@ -93,7 +93,7 @@ public class IssueController{
  }
 
  @PatchMapping("/{id}")
- @Caching(evict={@CacheEvict(value="dashboard",key="#wid"),@CacheEvict(value="projects",key="#wid")})
+ @Caching(evict={@CacheEvict(value="taskflow:dashboard",key="#wid"),@CacheEvict(value="taskflow:projects",key="#wid")})
  public IssueDto patch(@PathVariable Long wid,@PathVariable Long id,@RequestBody IssuePatchRequest r){
    Membership mine=tenant.requireMembership(wid);
    Issue issue=requireIssue(wid,id);
@@ -131,7 +131,7 @@ public class IssueController{
  }
 
  @DeleteMapping("/{id}")
- @Caching(evict={@CacheEvict(value="dashboard",key="#wid"),@CacheEvict(value="projects",key="#wid")})
+ @Caching(evict={@CacheEvict(value="taskflow:dashboard",key="#wid"),@CacheEvict(value="taskflow:projects",key="#wid")})
  public Map<String,Boolean> delete(@PathVariable Long wid,@PathVariable Long id){
    Membership mine=tenant.requireMembership(wid);
    Issue issue=requireIssue(wid,id);
@@ -147,7 +147,7 @@ public class IssueController{
  }
 
  @PostMapping("/{id}/comments")
- @CacheEvict(value="dashboard",key="#wid")
+ @CacheEvict(value="taskflow:dashboard",key="#wid")
  public CommentDto comment(@PathVariable Long wid,@PathVariable Long id,@Valid @RequestBody CommentRequest r){
    Membership mine=tenant.requireMembership(wid);
    Issue issue=requireIssue(wid,id);
