@@ -14,6 +14,8 @@
 
 <p><b>Live demo:</b> <a href="https://gettaskflowpro.vercel.app">gettaskflowpro.vercel.app</a></p>
 
+<p align="center"><img src="docs/screenshots/taskflow-pro-preview.jpg" alt="TaskFlow Pro preview" width="680"></p>
+
 <p>
   <a href="https://gettaskflowpro.vercel.app"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Live_Demo-gettaskflowpro.vercel.app-FF5C39?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo"/></a>
   <a href="https://taskflow-pro-api-hr1a.onrender.com/swagger-ui.html"><img src="https://img.shields.io/badge/%F0%9F%93%96_API_Docs-Swagger-211712?style=for-the-badge&logo=swagger&logoColor=FF8A3D" alt="API docs"/></a>
