@@ -23,6 +23,15 @@ public class GlobalExceptionHandler{
    return body(HttpStatus.CONFLICT,"This issue was changed by someone else. Reload and try again."); }
  @ExceptionHandler(MaxUploadSizeExceededException.class)
  ResponseEntity<Map<String,Object>> upload(Exception e){ return body(HttpStatus.PAYLOAD_TOO_LARGE,"Attachment exceeds the 5MB limit"); }
+ @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
+ ResponseEntity<Map<String,Object>> unreadable(Exception e){
+   return body(HttpStatus.BAD_REQUEST,"Request body is not valid JSON"); }
+ @ExceptionHandler(org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class)
+ ResponseEntity<Map<String,Object>> typeMismatch(Exception e){
+   return body(HttpStatus.BAD_REQUEST,"Invalid value in request path or query"); }
+ @ExceptionHandler(org.springframework.web.servlet.resource.NoResourceFoundException.class)
+ ResponseEntity<Map<String,Object>> noResource(Exception e){
+   return body(HttpStatus.NOT_FOUND,"Resource not found"); }
  @ExceptionHandler(IllegalArgumentException.class)
  ResponseEntity<Map<String,Object>> illegal(IllegalArgumentException e){ return body(HttpStatus.BAD_REQUEST,e.getMessage()); }
  private ResponseEntity<Map<String,Object>> body(HttpStatus s,String m){

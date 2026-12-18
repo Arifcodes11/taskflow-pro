@@ -1,6 +1,8 @@
 package com.taskflow.controller;
 import com.taskflow.dto.Dtos.*; import com.taskflow.model.*; import com.taskflow.notify.EmailTemplates;
 import com.taskflow.repository.*; import com.taskflow.rules.*; import com.taskflow.service.*;
+import com.taskflow.security.RateLimiter;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.cache.annotation.*;
 import org.springframework.data.domain.*;
@@ -14,21 +16,22 @@ public class WorkspaceController{
  private final LabelRepository labels; private final AuditLogRepository audit;
  private final TenantService tenant; private final Mapper mapper;
  private final NotifyService notify; private final AuditService auditService;
- private final WorkspaceQueryService query;
+ private final WorkspaceQueryService query; private final RateLimiter limiter;
  public WorkspaceController(WorkspaceRepository w,MembershipRepository m,InvitationRepository i,UserRepository u,
-   LabelRepository l,AuditLogRepository a,TenantService t,Mapper mp,NotifyService n,AuditService as,WorkspaceQueryService q){
-   workspaces=w;memberships=m;invitations=i;users=u;labels=l;audit=a;tenant=t;mapper=mp;notify=n;auditService=as;query=q; }
+   LabelRepository l,AuditLogRepository a,TenantService t,Mapper mp,NotifyService n,AuditService as,WorkspaceQueryService q,RateLimiter rl){
+   workspaces=w;memberships=m;invitations=i;users=u;labels=l;audit=a;tenant=t;mapper=mp;notify=n;auditService=as;query=q;limiter=rl; }
 
  @GetMapping("/workspaces") public List<WorkspaceDto> mine(){
    return memberships.findByUserIdOrderByJoinedAtAsc(tenant.currentUserId()).stream().map(mapper::workspace).toList(); }
 
  @PostMapping("/workspaces") public WorkspaceDto create(@Valid @RequestBody WorkspaceRequest r){
+   limiter.check("workspace-create:"+tenant.currentUserId(),30,3_600_000);
    User me=tenant.currentUser();
    String slug=TenantSlug.slugify(r.name()); String base=slug; int n=2;
    while(workspaces.existsBySlug(slug)) slug=base+"-"+(n++);
    Workspace w=workspaces.save(new Workspace(r.name().trim(),slug));
    Membership m=memberships.save(new Membership(w,me,Role.ADMIN));
-   for(String[] l:new String[][]{{"bug","#ef4444"},{"feature","#22c55e"},{"design","#ec4899"},{"backend","#6366f1"},{"urgent","#f97316"}})
+   for(String[] l:new String[][]{{"bug","#ef4444"},{"feature","#22c55e"},{"design","#ec4899"},{"backend","#0284c7"},{"urgent","#f97316"}})
      labels.save(new Label(w,l[0],l[1]));
    auditService.log(w,null,me,"WORKSPACE_CREATED","Created workspace "+w.getName());
    return mapper.workspace(m);
@@ -51,8 +54,12 @@ public class WorkspaceController{
  @PostMapping("/workspaces/{id}/invites") public InviteDto invite(@PathVariable Long id,@Valid @RequestBody InviteRequest r){
    Membership mine=tenant.requireMembership(id);
    if(!Permissions.canInvite(mine.getRole())) throw ApiException.forbidden("Only admins and managers can invite members");
+   limiter.check("invite:"+tenant.currentUserId(),50,3_600_000);
    Workspace w=mine.getWorkspace();
    Role role=Role.parse(r.role()==null?"MEMBER":r.role());
+   // Privilege-escalation guard: only an admin may grant the ADMIN role.
+   if(role==Role.ADMIN && mine.getRole()!=Role.ADMIN)
+     throw ApiException.forbidden("Only admins can invite another admin");
    String email=r.email().trim().toLowerCase(Locale.ROOT);
    String token=UUID.randomUUID().toString().replace("-","")+UUID.randomUUID().toString().replace("-","");
    Invitation inv=new Invitation(w,email,role,token,Instant.now().plus(7,ChronoUnit.DAYS));
@@ -70,7 +77,8 @@ public class WorkspaceController{
    return new InviteDto(inv.getId(),email,role.name(),token,inv.getStatus(),inv.getExpiresAt());
  }
 
- @PostMapping("/invites/accept") public WorkspaceDto accept(@Valid @RequestBody AcceptInviteRequest r){
+ @PostMapping("/invites/accept") public WorkspaceDto accept(@Valid @RequestBody AcceptInviteRequest r,HttpServletRequest req){
+   limiter.check("invite-accept:"+RateLimiter.clientIp(req)+":"+tenant.currentUserId(),20,900_000);
    Invitation inv=invitations.findByToken(r.token()).orElseThrow(()->ApiException.notFound("Invite not found"));
    User me=tenant.currentUser();
    if(!"PENDING".equals(inv.getStatus())) throw ApiException.conflict("This invite was already used");
@@ -119,7 +127,7 @@ public class WorkspaceController{
  @GetMapping("/workspaces/{id}/activity") public PageDto<AuditDto> activity(
      @PathVariable Long id,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size){
    tenant.requireMembership(id);
-   var p=audit.findByWorkspaceIdOrderByCreatedAtDesc(id,PageRequest.of(page,Math.min(size,100)));
+   var p=audit.findByWorkspaceIdOrderByCreatedAtDesc(id,PageRequest.of(Math.max(page,0),Math.min(Math.max(size,1),100)));
    return new PageDto<>(p.getContent().stream().map(mapper::audit).toList(),p.getTotalElements(),p.getTotalPages(),p.getNumber(),p.getSize());
  }
 

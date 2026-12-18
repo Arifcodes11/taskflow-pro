@@ -17,19 +17,26 @@ public class AuthService{
  private final UserRepository users; private final RefreshTokenRepository refreshTokens;
  private final PasswordEncoder encoder; private final JwtService jwt; private final long refreshDays;
  private final SecureRandom random=new SecureRandom();
+ // Valid BCrypt hash of a throwaway value, only for timing equalisation above.
+ private static final String DUMMY_HASH="$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy";
  public AuthService(UserRepository u,RefreshTokenRepository r,PasswordEncoder e,JwtService j,
                     @Value("${taskflow.refresh-token-days}") long refreshDays){
    users=u;refreshTokens=r;encoder=e;jwt=j;this.refreshDays=refreshDays; }
  public AuthResponse register(RegisterRequest req){
    String email=req.email().trim().toLowerCase(Locale.ROOT);
-   if(users.existsByEmailIgnoreCase(email)) throw ApiException.conflict("An account with this email already exists");
+   // Generic message: do not confirm whether the email is already registered.
+   if(users.existsByEmailIgnoreCase(email)) throw ApiException.conflict("Unable to create an account with this email. Try logging in instead.");
    User user=users.save(new User(req.name().trim(),email,encoder.encode(req.password())));
    return issue(user,UUID.randomUUID().toString());
  }
  public AuthResponse login(LoginRequest req){
-   User user=users.findByEmailIgnoreCase(req.email().trim())
-     .orElseThrow(()->ApiException.unauthorized("Invalid email or password"));
-   if(!encoder.matches(req.password(),user.getPasswordHash())) throw ApiException.unauthorized("Invalid email or password");
+   Optional<User> found=users.findByEmailIgnoreCase(req.email().trim());
+   // Always run BCrypt (against a dummy hash for unknown emails) so response
+   // timing does not reveal whether an account exists.
+   String hash=found.map(User::getPasswordHash).orElse(DUMMY_HASH);
+   boolean ok=encoder.matches(req.password(),hash);
+   if(found.isEmpty()||!ok) throw ApiException.unauthorized("Invalid email or password");
+   User user=found.get();
    return issue(user,UUID.randomUUID().toString());
  }
  public AuthResponse refresh(String raw){

@@ -9,7 +9,7 @@ public class NotificationController{
  private final NotificationRepository notifications; private final TenantService tenant; private final Mapper mapper;
  public NotificationController(NotificationRepository n,TenantService t,Mapper m){notifications=n;tenant=t;mapper=m;}
  @GetMapping public List<NotificationDto> list(){
-   return notifications.findByUserIdOrderByCreatedAtDesc(tenant.currentUserId()).stream().map(mapper::notification).toList(); }
+   return notifications.findByUserIdOrderByCreatedAtDesc(tenant.currentUserId(),org.springframework.data.domain.PageRequest.of(0,100)).stream().map(mapper::notification).toList(); }
  @PatchMapping("/{id}/read") public Map<String,Boolean> read(@PathVariable Long id){
    var n=notifications.findByIdAndUserId(id,tenant.currentUserId())
      .orElseThrow(()->ApiException.notFound("Notification not found"));

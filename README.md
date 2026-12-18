@@ -12,10 +12,6 @@
   <br/><i>One company's data never leaks to another. Proven by tests, not promises.</i>
 </p>
 
-<p><b>Live demo:</b> <a href="https://gettaskflowpro.vercel.app">gettaskflowpro.vercel.app</a></p>
-
-<p align="center"><img src="docs/screenshots/taskflow-pro-preview.jpg" alt="TaskFlow Pro preview" width="680"></p>
-
 <p>
   <a href="https://gettaskflowpro.vercel.app"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Live_Demo-gettaskflowpro.vercel.app-FF5C39?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo"/></a>
   <a href="https://taskflow-pro-api-hr1a.onrender.com/swagger-ui.html"><img src="https://img.shields.io/badge/%F0%9F%93%96_API_Docs-Swagger-211712?style=for-the-badge&logo=swagger&logoColor=FF8A3D" alt="API docs"/></a>
@@ -189,19 +185,26 @@ WS     /ws?token=<jwt>&workspaceId=<id>                      GET /api/health
 
 Full interactive docs: [Swagger UI](https://taskflow-pro-api-hr1a.onrender.com/swagger-ui.html).
 
-## 🧰 Tech stack
+## 🔒 Security
 
-| Layer | Tech |
-|---|---|
-| ☕ Backend | Java **21** app (virtual threads) + Java **8** rules module + Java **11** notify module, Spring Boot 3.3, Spring Security, Spring Data JPA |
-| 🔐 Auth & access | JWT access tokens with refresh-token rotation, Admin / Manager / Member RBAC |
-| ⚡ Real-time | Spring WebSocket live board updates, workspace-scoped |
-| 🐘 Database | PostgreSQL (Neon) · H2 for local dev and tests |
-| 🗄️ Cache | Redis (Upstash) with in-memory fallback |
-| ✉️ Notifications | Email outbox with scheduled worker and retry backoff |
-| 🎨 Frontend | React 19, TypeScript, Vite |
-| ☁️ Hosting | Vercel (frontend) · Render Docker (backend) — free tier, no card |
-| 🧪 Tests | JUnit 5, Spring Security Test |
+**Implemented**
+
+- **Auth** — BCrypt passwords (min 8 chars), 15-minute JWT access tokens, refresh tokens stored only as SHA-256 hashes with single-use rotation; reusing a rotated token revokes every session for that user. Login errors are generic and timing-equalised (no account enumeration).
+- **Rate limiting** — login (10 / 15 min per IP+email), register, refresh, invite-accept, invite and workspace creation are throttled with 429 responses.
+- **Multi-tenancy / IDOR** — every workspace-scoped endpoint checks membership first and queries are tenant-scoped (projects, issues, comments, attachments, labels, activity, search); notifications are owner-scoped; assignees and labels must belong to the same workspace. WebSocket handshake verifies the JWT **and** workspace membership, and events never cross tenants.
+- **RBAC** — Admin / Manager / Member permission matrix; only admins manage members/settings and only admins can grant the ADMIN role (a manager cannot invite an admin). Last-admin protection. Invites are single-use, expire in 7 days, and can only be accepted by the invited email address.
+- **Headers / CSP** — frontend ships a Content-Security-Policy (`script-src 'self'`, `frame-ancestors 'none'`), `X-Frame-Options: DENY`, `nosniff`, referrer and permissions policies, HSTS (via `vercel.json`). API responses add `default-src 'none'` CSP, `Cache-Control: no-store`, `nosniff`, frame-deny and HSTS.
+- **Attachments** — 5 MB cap enforced server-side, executable/scriptable types (HTML, SVG, JS, JSP, EXE, …) rejected, filenames sanitised (no path traversal or header injection), downloads always `Content-Disposition: attachment` with `nosniff` and an allowlisted content type.
+- **Config** — in the `prod` profile the app refuses to start without a `JWT_SECRET` of 32+ bytes (no weak default), CORS defaults to the exact frontend origin (never `*`), H2 console is disabled, Actuator exposes only `health` with no details, and error responses never leak stack traces. Exact-origin CORS also applies to the WebSocket endpoint.
+- **Input limits** — size caps on names, titles, descriptions, comments and label lists; optimistic locking (409) on concurrent issue edits.
+
+**Honest limits (portfolio / free-tier trade-offs)**
+
+- The **demo accounts above are public by design** so anyone can try the product. They live in their own seeded workspaces and cannot reach other tenants' data, but never put real data in the demo workspace.
+- Rate limiting is **in-memory and per-instance** — right for the single free-tier instance; a multi-instance deployment would need a shared store (e.g. Redis).
+- Access/refresh tokens are kept in `localStorage` (no cookie session), so XSS would be token theft — mitigated by the strict CSP and React's output escaping, but an httpOnly-cookie session is the production-grade next step.
+- Swagger UI is intentionally public as API documentation; it exposes the API shape, not data — every endpoint still requires auth except health and auth itself.
+- Attachments are stored in the database (5 MB cap) rather than object storage, and the schema uses Hibernate `ddl-auto: update` instead of versioned migrations.
 
 ## ☁️ Deployment (all free tier, no card)
 
@@ -232,7 +235,3 @@ Built by **[Mohammed Arif](https://github.com/Arifcodes11)** · Java Backend Dev
 <img src="https://capsule-render.vercel.app/api?type=waving&height=90&color=0:0EA5B7,55:4C1D95,100:0B0620&section=footer" width="100%" alt="footer wave"/>
 
 </div>
-
----
-
-© 2026 Mohammed Arif. All rights reserved.

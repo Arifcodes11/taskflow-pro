@@ -1,6 +1,7 @@
 package com.taskflow.config;
 import com.taskflow.repository.MembershipRepository; import com.taskflow.security.JwtService;
 import com.taskflow.websocket.LiveUpdates;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.server.*;
 import org.springframework.web.socket.WebSocketHandler;
@@ -10,9 +11,12 @@ import java.util.Map;
 @Configuration @EnableWebSocket
 public class WebSocketConfig implements WebSocketConfigurer{
  private final LiveUpdates live; private final JwtService jwt; private final MembershipRepository memberships;
- public WebSocketConfig(LiveUpdates l,JwtService j,MembershipRepository m){live=l;jwt=j;memberships=m;}
+ private final String corsOrigins;
+ public WebSocketConfig(LiveUpdates l,JwtService j,MembershipRepository m,
+   @Value("${taskflow.cors-origins:*}") String corsOrigins){live=l;jwt=j;memberships=m;this.corsOrigins=corsOrigins;}
  @Override public void registerWebSocketHandlers(WebSocketHandlerRegistry registry){
-   registry.addHandler(live,"/ws").setAllowedOriginPatterns("*").addInterceptors(new HandshakeInterceptor(){
+   String[] origins=java.util.Arrays.stream(corsOrigins.split(",")).map(String::trim).filter(o->!o.isEmpty()).toArray(String[]::new);
+   registry.addHandler(live,"/ws").setAllowedOriginPatterns(origins.length==0?new String[]{"*"}:origins).addInterceptors(new HandshakeInterceptor(){
      @Override public boolean beforeHandshake(ServerHttpRequest req,ServerHttpResponse res,WebSocketHandler h,Map<String,Object> attrs){
        // /ws?token=<jwt>&workspaceId=<id> — both the token and tenant membership are verified here.
        Map<String,String> q=query(req.getURI().getRawQuery());

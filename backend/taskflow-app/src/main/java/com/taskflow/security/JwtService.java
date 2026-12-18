@@ -6,6 +6,9 @@ import javax.crypto.SecretKey; import java.nio.charset.StandardCharsets; import 
 public class JwtService{
  private final SecretKey key; private final long accessMs;
  public JwtService(@Value("${taskflow.jwt-secret}") String secret,@Value("${taskflow.access-token-ms}") long accessMs){
+   // Fail fast: HS256 needs a strong secret; a short/default one must never sign prod tokens.
+   if(secret==null||secret.getBytes(StandardCharsets.UTF_8).length<32)
+     throw new IllegalStateException("JWT_SECRET must be set to at least 32 bytes");
    this.key=Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8)); this.accessMs=accessMs; }
  public String issueAccessToken(Long userId,String email){
    InstantNow n=new InstantNow();

@@ -51,7 +51,7 @@ public class IssueController{
    };
    String[] s=sort.split(","); String field=Set.of("createdAt","updatedAt","dueDate","priority","title").contains(s[0])?s[0]:"createdAt";
    Sort sorting=Sort.by(s.length>1 && s[1].equalsIgnoreCase("asc")?Sort.Direction.ASC:Sort.Direction.DESC,field);
-   var p=issues.findAll(spec,PageRequest.of(page,Math.min(Math.max(size,1),100),sorting));
+   var p=issues.findAll(spec,PageRequest.of(Math.max(page,0),Math.min(Math.max(size,1),100),sorting));
    return new PageDto<>(p.getContent().stream().map(mapper::issue).toList(),
      p.getTotalElements(),p.getTotalPages(),p.getNumber(),p.getSize());
  }
@@ -94,7 +94,7 @@ public class IssueController{
 
  @PatchMapping("/{id}")
  @Caching(evict={@CacheEvict(value="taskflow:dashboard",key="#wid"),@CacheEvict(value="taskflow:projects",key="#wid")})
- public IssueDto patch(@PathVariable Long wid,@PathVariable Long id,@RequestBody IssuePatchRequest r){
+ public IssueDto patch(@PathVariable Long wid,@PathVariable Long id,@Valid @RequestBody IssuePatchRequest r){
    Membership mine=tenant.requireMembership(wid);
    Issue issue=requireIssue(wid,id);
    if(r.version()==null) throw ApiException.bad("version is required for optimistic locking");
@@ -171,9 +171,11 @@ public class IssueController{
    Issue issue=requireIssue(wid,id);
    if(file.isEmpty()) throw ApiException.bad("File is empty");
    if(file.getSize()>5L*1024*1024) throw new ApiException(HttpStatus.PAYLOAD_TOO_LARGE,"Attachment exceeds the 5MB limit");
-   Attachment a=attachments.save(new Attachment(issue,
-     file.getOriginalFilename()==null?"attachment":file.getOriginalFilename(),
-     file.getContentType(),file.getBytes(),tenant.currentUser()));
+   String safeName=sanitizeFileName(file.getOriginalFilename());
+   if(isDangerous(safeName,file.getContentType()))
+     throw ApiException.bad("This file type is not allowed as an attachment");
+   Attachment a=attachments.save(new Attachment(issue,safeName,
+     safeContentType(file.getContentType()),file.getBytes(),tenant.currentUser()));
    auditService.log(mine.getWorkspace(),issue,tenant.currentUser(),"ATTACHMENT_ADDED","Attached "+a.getFileName());
    live.broadcast(wid,"ATTACHMENT_ADDED",id,"Attachment "+a.getFileName()+" added");
    return mapper.attachment(a);
@@ -184,9 +186,13 @@ public class IssueController{
    tenant.requireMembership(wid);
    requireIssue(wid,id);
    Attachment a=attachments.findByIdAndIssueId(aid,id).orElseThrow(()->ApiException.notFound("Attachment not found"));
+   // Always a download (never inline), nosniff, and only allowlisted content types
+   // are echoed back — uploaded HTML/SVG can never execute in the app origin.
    return ResponseEntity.ok()
-     .header(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename=\""+a.getFileName().replace("\"","")+"\"")
-     .contentType(a.getContentType()==null?MediaType.APPLICATION_OCTET_STREAM:MediaType.parseMediaType(a.getContentType()))
+     .header(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename=\""+sanitizeFileName(a.getFileName())+"\"")
+     .header("X-Content-Type-Options","nosniff")
+     .header(HttpHeaders.CACHE_CONTROL,"private, no-store")
+     .contentType(MediaType.parseMediaType(safeContentType(a.getContentType())))
      .body(a.getData());
  }
 
@@ -195,6 +201,35 @@ public class IssueController{
    return audit.findByIssueIdOrderByCreatedAtDesc(id).stream().map(mapper::audit).toList();
  }
 
+
+ // --- Attachment safety helpers ---
+ private static final Set<String> BLOCKED_EXT=Set.of("html","htm","xhtml","shtml","svg","js","mjs","jsp","jspx",
+   "php","asp","aspx","exe","dll","bat","cmd","sh","ps1","jar","war","com","scr","msi","hta","xml","xsl","swf");
+ private static final Set<String> SAFE_TYPES=Set.of("text/plain","text/csv","text/markdown","application/pdf",
+   "application/json","image/png","image/jpeg","image/gif","image/webp","application/zip",
+   "application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+   "application/vnd.ms-excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "application/vnd.ms-powerpoint","application/vnd.openxmlformats-officedocument.presentationml.presentation");
+ static String sanitizeFileName(String name){
+   if(name==null||name.isBlank()) return "attachment";
+   String base=name.replace('\\','/'); base=base.substring(base.lastIndexOf('/')+1);
+   base=base.replaceAll("[\\r\\n\"<>|?*\u0000-\u001f]","_").trim();
+   if(base.isBlank()||base.equals(".")||base.equals("..")) return "attachment";
+   return base.length()>180?base.substring(0,180):base;
+ }
+ static boolean isDangerous(String fileName,String contentType){
+   String ext=fileName.contains(".")?fileName.substring(fileName.lastIndexOf('.')+1).toLowerCase(Locale.ROOT):"";
+   if(BLOCKED_EXT.contains(ext)) return true;
+   if(contentType==null) return false;
+   String ct=contentType.split(";")[0].trim().toLowerCase(Locale.ROOT);
+   return ct.equals("text/html")||ct.equals("image/svg+xml")||ct.equals("application/xhtml+xml")
+     ||ct.contains("javascript")||ct.equals("application/x-msdownload");
+ }
+ static String safeContentType(String contentType){
+   if(contentType==null) return MediaType.APPLICATION_OCTET_STREAM_VALUE;
+   String ct=contentType.split(";")[0].trim().toLowerCase(Locale.ROOT);
+   return SAFE_TYPES.contains(ct)?ct:MediaType.APPLICATION_OCTET_STREAM_VALUE;
+ }
  private Issue requireIssue(Long wid,Long id){
    return issues.findByIdAndWorkspaceId(id,wid).orElseThrow(()->ApiException.notFound("Issue not found in this workspace"));
  }

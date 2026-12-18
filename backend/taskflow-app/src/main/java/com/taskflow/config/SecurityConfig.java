@@ -19,11 +19,19 @@ public class SecurityConfig{
    List<String> origins=Arrays.stream(corsOrigins.split(",")).map(String::trim).filter(s->!s.isEmpty()).toList();
    if(origins.contains("*")) c.setAllowedOriginPatterns(List.of("*")); else c.setAllowedOriginPatterns(origins);
    c.setAllowedMethods(List.of("GET","POST","PATCH","PUT","DELETE","OPTIONS"));
-   c.setAllowedHeaders(List.of("*")); c.setAllowCredentials(false); c.setMaxAge(3600L);
+   c.setAllowedHeaders(List.of("Authorization","Content-Type")); c.setAllowCredentials(false); c.setMaxAge(3600L);
+   c.setExposedHeaders(List.of("Content-Disposition"));
    UrlBasedCorsConfigurationSource s=new UrlBasedCorsConfigurationSource(); s.registerCorsConfiguration("/**",c); return s;
  }
  @Bean SecurityFilterChain filterChain(HttpSecurity http,JwtFilter jwtFilter) throws Exception{
    http.csrf(csrf->csrf.disable()).cors(cors->{})
+     .httpBasic(h->h.disable()).formLogin(f->f.disable()).logout(l->l.disable())
+     .headers(h->h
+       .frameOptions(f->f.deny())
+       .contentTypeOptions(c->{})
+       .referrerPolicy(r->r.policy(org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+       .httpStrictTransportSecurity(hsts->hsts.includeSubDomains(true).maxAgeInSeconds(31536000))
+       .permissionsPolicy(p->p.policy("camera=(), microphone=(), geolocation=(), payment=()")))
      .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
      .authorizeHttpRequests(a->a
        .requestMatchers(HttpMethod.OPTIONS,"/**").permitAll()

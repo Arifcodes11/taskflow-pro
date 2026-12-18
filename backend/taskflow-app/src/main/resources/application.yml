@@ -46,6 +46,11 @@ spring:
       max-request-size: 6MB
 server:
   port: ${PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
 management:
   endpoints:
     web:

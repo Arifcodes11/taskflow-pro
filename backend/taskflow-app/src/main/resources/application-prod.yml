@@ -1,0 +1,24 @@
+# Production profile (SPRING_PROFILES_ACTIVE=prod on Render).
+# No weak defaults: missing JWT_SECRET fails startup instead of signing tokens with a known secret.
+taskflow:
+  jwt-secret: ${JWT_SECRET}
+  # Exact frontend origin by default; override with CORS_ORIGINS. Never "*" in prod.
+  cors-origins: ${CORS_ORIGINS:https://gettaskflowpro.vercel.app,http://localhost:5173}
+spring:
+  h2:
+    console:
+      enabled: false
+  jpa:
+    show-sql: false
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

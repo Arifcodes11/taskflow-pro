@@ -328,7 +328,7 @@ function Auth({ mode, setMode, onBack, onDemo, onLogin, onRegister, busy, error 
             <label>Your name<input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Mohammed Arif" autoComplete="name" /></label>
           )}
           <label>Email<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" autoComplete="email" /></label>
-          <label>Password<input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></label>
+          <label>Password<input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" minLength={mode === 'signup' ? 8 : undefined} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />{mode === 'signup' && <span className="muted small">At least 8 characters.</span>}</label>
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="btn btn-primary btn-lg btn-block" disabled={busy}>
             {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}

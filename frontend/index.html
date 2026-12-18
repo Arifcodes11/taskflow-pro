@@ -10,16 +10,7 @@
     <meta property="og:description" content="A mini Jira/Linear: companies create workspaces, invite members, assign roles and manage projects and issues — with live updates and tenant-safe data." />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#0c0a09" />
-    <script>
-      (function () {
-        var theme = 'dark';
-        try {
-          var saved = localStorage.getItem('taskflow_theme');
-          if (saved === 'dark' || saved === 'light') theme = saved;
-        } catch (e) { /* private mode: stay dark */ }
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
