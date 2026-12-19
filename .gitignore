@@ -11,3 +11,9 @@ dist/
 *.iml
 .DS_Store
 tsconfig.tsbuildinfo
+
+# Build / tooling output
+coverage/
+.vercel/
+**/target/
+!**/.env.example

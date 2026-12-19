@@ -215,6 +215,21 @@ Full interactive docs: [Swagger UI](https://taskflow-pro-api-hr1a.onrender.com/s
 | Database | **Neon** Free Postgres | `DB_URL` trio in Render env |
 | Cache | **Upstash** Free Redis | `CACHE_TYPE=redis` + `REDIS_URL`; keys namespaced `taskflow:*` |
 
+## 🛠️ Development & project structure
+
+`frontend/` (React + Vite → Vercel) and `backend/` (Spring Boot → Render)
+are separate deployables that talk only over the REST/WebSocket API.
+
+| Guide | What it covers |
+|---|---|
+| [docs/PRINCIPLES.md](docs/PRINCIPLES.md) | Development principles: SOLID, DRY, KISS, YAGNI, security, testing |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Frontend/backend layout, modules, tenancy design |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Local setup, env var names, tests |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Vercel/Render root directories, free-tier notes, rollback |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Branching, Conventional Commits, PR process |
+| [CHANGELOG.md](CHANGELOG.md) | Release history (Keep a Changelog) |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) · [SUPPORT.md](SUPPORT.md) | Community, security reporting, help |
+
 ## 🗺️ Roadmap
 
 - [ ] Sprints & story points, burndown chart

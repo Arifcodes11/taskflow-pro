@@ -1,0 +1,18 @@
+# TaskFlow Pro code owners — PRs need approval from a listed owner.
+# Maintainer: Mohammed Arif (@Arifcodes11)
+
+# Default: everything
+*                       @Arifcodes11
+
+# Frontend
+/frontend/              @Arifcodes11
+
+# Backend (all Java modules)
+/backend/               @Arifcodes11
+
+# Documentation & community files
+/docs/                  @Arifcodes11
+*.md                    @Arifcodes11
+
+# Repository configuration
+/.github/               @Arifcodes11

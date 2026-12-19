@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an improvement for TaskFlow Pro
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or impossible today? Who hits this?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Frontend (board / UI)
+        - Backend API
+        - Auth / RBAC / tenancy
+        - Realtime (WebSocket)
+        - Email / notifications
+        - Docs
+        - Deployment
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Simpler options, and why they do or do not work (see YAGNI in docs/PRINCIPLES.md).
